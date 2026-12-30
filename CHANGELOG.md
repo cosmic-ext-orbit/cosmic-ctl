@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.1](https://github.com/cosmic-utils/cosmic-ctl/compare/v1.6.0...v1.6.1) (2026-12-30)
+
+### Bug Fixes
+
+* make CLI tests work with custom Cargo build directories
+
 ## [1.6.0](https://github.com/cosmic-utils/cosmic-ctl/compare/v1.5.0...v1.6.0) (2026-10-14)
 
 
