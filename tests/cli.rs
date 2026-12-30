@@ -33,6 +33,7 @@ fn test_write_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -50,6 +51,7 @@ fn test_write_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -83,6 +85,7 @@ fn test_read_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -99,6 +102,7 @@ fn test_read_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             READ_OPERATION,
             "--version",
@@ -121,6 +125,7 @@ fn test_delete_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -137,6 +142,7 @@ fn test_delete_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             DELETE_OPERATION,
             "--version",
@@ -191,6 +197,7 @@ fn test_apply_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(APPLY_OPERATION)
         .arg(config_file)
         .assert()
@@ -252,6 +259,7 @@ fn test_apply_command_verbose() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([APPLY_OPERATION, "--verbose"])
         .arg(&config_file)
         .assert()
@@ -263,6 +271,7 @@ fn test_apply_command_verbose() {
     let output = Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([APPLY_OPERATION, "--verbose"])
         .arg(&config_file)
         .assert()
@@ -308,6 +317,7 @@ fn test_backup_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -326,6 +336,7 @@ fn test_backup_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(BACKUP_OPERATION)
         .arg(&backup_file)
         .assert()
@@ -348,6 +359,7 @@ fn test_backup_command_verbose() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -366,6 +378,7 @@ fn test_backup_command_verbose() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([BACKUP_OPERATION, "--verbose"])
         .arg(&backup_file)
         .assert()
@@ -391,6 +404,7 @@ fn test_reset_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -407,6 +421,7 @@ fn test_reset_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -439,6 +454,7 @@ fn test_reset_command() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args(["reset", "--force"])
         .assert()
         .success()
@@ -460,6 +476,7 @@ fn test_reset_command_verbose() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -485,6 +502,7 @@ fn test_reset_command_verbose() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .env("XDG_STATE_HOME", state_home)
         .args(["reset", "--force", "--verbose"])
         .assert()
@@ -509,6 +527,7 @@ fn test_reset_command_empty_config() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args(["reset", "--force"])
         .assert()
         .success()
@@ -523,6 +542,7 @@ fn test_reset_command_with_exclude() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -539,6 +559,7 @@ fn test_reset_command_with_exclude() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -555,6 +576,7 @@ fn test_reset_command_with_exclude() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -596,6 +618,7 @@ fn test_reset_command_with_exclude() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             "reset",
             "--force",
@@ -618,6 +641,7 @@ fn test_reset_command_with_exclude_entire_component() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -634,6 +658,7 @@ fn test_reset_command_with_exclude_entire_component() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -650,6 +675,7 @@ fn test_reset_command_with_exclude_entire_component() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -691,6 +717,7 @@ fn test_reset_command_with_exclude_entire_component() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args(["reset", "--force", "--exclude", &format!("{}", COSMIC_COMP)])
         .assert()
         .success();
@@ -708,6 +735,7 @@ fn test_reset_command_with_exclude_component_version() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -724,6 +752,7 @@ fn test_reset_command_with_exclude_component_version() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -740,6 +769,7 @@ fn test_reset_command_with_exclude_component_version() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -781,6 +811,7 @@ fn test_reset_command_with_exclude_component_version() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             "reset",
             "--force",
@@ -803,6 +834,7 @@ fn test_reset_command_with_exclude_brace_expansion() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -819,6 +851,7 @@ fn test_reset_command_with_exclude_brace_expansion() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -835,6 +868,7 @@ fn test_reset_command_with_exclude_brace_expansion() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -876,6 +910,7 @@ fn test_reset_command_with_exclude_brace_expansion() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             "reset",
             "--force",
@@ -906,6 +941,7 @@ fn test_reset_command_with_exclude_with_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -922,6 +958,7 @@ fn test_reset_command_with_exclude_with_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -938,6 +975,7 @@ fn test_reset_command_with_exclude_with_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -979,6 +1017,7 @@ fn test_reset_command_with_exclude_with_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             "reset",
             "--force",
@@ -1001,6 +1040,7 @@ fn test_reset_command_with_exclude_with_brace_expansion_and_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1017,6 +1057,7 @@ fn test_reset_command_with_exclude_with_brace_expansion_and_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1033,6 +1074,7 @@ fn test_reset_command_with_exclude_with_brace_expansion_and_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1049,6 +1091,7 @@ fn test_reset_command_with_exclude_with_brace_expansion_and_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1098,6 +1141,7 @@ fn test_reset_command_with_exclude_with_brace_expansion_and_wildcard() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             "reset",
             "--force",
@@ -1170,6 +1214,7 @@ fn test_apply_command_toml() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(APPLY_OPERATION)
         .arg(config_file)
         .assert()
@@ -1205,7 +1250,7 @@ fn test_apply_command_ron() {
     let temp_dir = TempDir::new().unwrap();
     let config_home = temp_dir.path().to_str().unwrap();
 
-    use crate::schema::{ConfigFile, Entry, EntryContent, Operation};
+    use cosmic_ctl::schema::{ConfigFile, Entry, EntryContent, Operation};
     use std::collections::HashMap;
 
     let mut entries = HashMap::new();
@@ -1237,6 +1282,7 @@ fn test_apply_command_ron() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(APPLY_OPERATION)
         .arg(config_file)
         .assert()
@@ -1275,6 +1321,7 @@ fn test_backup_command_toml() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1293,6 +1340,7 @@ fn test_backup_command_toml() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(BACKUP_OPERATION)
         .arg(&backup_file)
         .assert()
@@ -1316,6 +1364,7 @@ fn test_backup_command_ron() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1334,6 +1383,7 @@ fn test_backup_command_ron() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .arg(BACKUP_OPERATION)
         .arg(&backup_file)
         .assert()
@@ -1344,7 +1394,7 @@ fn test_backup_command_ron() {
 
     let backup_content = fs::read_to_string(&backup_file).unwrap();
 
-    use crate::schema::ConfigFile;
+    use cosmic_ctl::schema::ConfigFile;
     let config: ConfigFile = ron::from_str(&backup_content).unwrap();
 
     assert!(!config.operations.is_empty());
@@ -1358,6 +1408,7 @@ fn test_backup_command_with_explicit_format() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([
             WRITE_OPERATION,
             "--version",
@@ -1376,6 +1427,7 @@ fn test_backup_command_with_explicit_format() {
     Command::cargo_bin("cosmic-ctl")
         .unwrap()
         .env("XDG_CONFIG_HOME", config_home)
+        .env("XDG_STATE_HOME", format!("{config_home}/state"))
         .args([BACKUP_OPERATION, "--format", "json"])
         .arg(&backup_file)
         .assert()

@@ -3,8 +3,6 @@ mod config;
 mod formats;
 mod interactive;
 mod schema;
-#[cfg(test)]
-mod tests;
 mod utils;
 
 use crate::{commands::Commands, interactive::run_interactive_mode};
